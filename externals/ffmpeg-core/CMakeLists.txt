@@ -35,7 +35,7 @@ endif()
 # Ps4X_Dz fork: pin the FFmpeg prebuilt release SHA ("94dde08").
 # Upstream computes this from the ffmpeg-core submodule's HEAD; our vendored
 # repo has no submodule git, so git rev-parse returns the fork repo's own
-# commit (7f2d8f2), for which no prebuilt exists and CMake fails.
+# commit, for which no prebuilt exists and CMake fails.
 set(FFMPEG_GIT_SHA "94dde08")
 
 # Download prebuilt ffmpeg

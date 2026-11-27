@@ -423,7 +423,7 @@ struct GPUSettings {
     Setting<bool> direct_memory_access_enabled{false};
     Setting<bool> dump_shaders{false};
     Setting<bool> patch_shaders{false};
-    Setting<u32> vblank_frequency{120}; // Ps4X_Dz fork: default 120 Hz vblank (was 60) - games that sync to vblank can reach 120 FPS; present_mode already defaults to Mailbox
+    Setting<u32> vblank_frequency{120};
     Setting<bool> full_screen{false};
     Setting<std::string> full_screen_mode{"Windowed"};
     Setting<std::string> present_mode{"Mailbox"};

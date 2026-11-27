@@ -68,9 +68,7 @@ static std::span<const u32> NextPacket(std::span<const u32> span, size_t offset)
 
 Liverpool::Liverpool() : guest_markers_enabled{EmulatorSettings.IsVkGuestMarkersEnabled()} {
     num_counter_pairs = Libraries::Kernel::sceKernelIsNeoMode() ? 16 : 8;
-    // Ps4X_Dz fork: lambda instead of bind_front (clang-23 + libstdc++ 14 rejects
-    // bind_front for jthread here: 'arguments must be invocable after conversion to rvalues')
-    process_thread = std::jthread{[this](std::stop_token stoken) { Process(stoken); }};
+    process_thread = std::jthread{std::bind_front(&Liverpool::Process, this)};
 }
 
 Liverpool::~Liverpool() {

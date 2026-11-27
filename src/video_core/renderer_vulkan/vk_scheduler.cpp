@@ -19,8 +19,7 @@ Scheduler::Scheduler(const Instance& instance)
 #endif
     BeginSession();
     priority_pending_ops_thread =
-        // Ps4X_Dz fork: lambda instead of bind_front (same clang-23 + libstdc++ 14 issue)
-        std::jthread([this](std::stop_token stoken) { PriorityPendingOpsThread(stoken); });
+        std::jthread(std::bind_front(&Scheduler::PriorityPendingOpsThread, this));
 }
 
 Scheduler::~Scheduler() {
